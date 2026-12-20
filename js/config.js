@@ -3,12 +3,13 @@
  * Centralized configuration for API endpoints, defaults, and settings
  */
 
+const useLocalApi = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
 const PortfolioConfig = {
     // API Configuration
     api: {
-        // Set enabled:true once your backend is running. While false the site
-        // runs fully static from the defaults below (no failed network calls).
-        enabled: false,
+        // Local previews use the local API; hosted pages use static defaults.
+        enabled: useLocalApi,
         baseUrl: 'http://127.0.0.1:8000/api/v1',
         // Production example: 'https://your-backend-api.onrender.com/api/v1'
         timeout: 10000,
@@ -32,7 +33,7 @@ const PortfolioConfig = {
             name: 'Konda Sai Teja Goud',
             headline: 'AI & Software Developer',
             tagline: 'Aspiring Developer | ECE Student',
-            avatar: 'assets/images/profile.png',
+            avatar: 'assets/images/profile-2026-12-20.png',
             resumeUrl: 'assets/resume.pdf'
         },
         about: {
