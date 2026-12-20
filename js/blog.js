@@ -1,4 +1,4 @@
-import PortfolioConfig from './config.js?v=portfolio-v2-github-access';
+import PortfolioConfig from './config.js?v=portfolio-v2-admin-access';
 import portfolioAPI from './api.js';
 
 const feed = document.getElementById('blogFeed');
@@ -228,19 +228,15 @@ async function loadPosts() {
 function initializeAccountMenu() {
     if (!accountToggle || !accountDropdown || !adminLink) return;
     const panelUrl = PortfolioConfig.adminPanelUrl;
-    adminLink.textContent = PortfolioConfig.adminPanelLabel;
+    adminLink.textContent = 'Admin Panel';
     if (panelUrl) {
         adminLink.href = panelUrl;
         adminLink.target = '_blank';
         adminLink.rel = 'noopener noreferrer';
-        if (PortfolioConfig.adminPanelNotice) {
-            adminNotice.hidden = false;
-            adminNotice.textContent = PortfolioConfig.adminPanelNotice;
-        }
     } else {
         adminLink.setAttribute('aria-disabled', 'true');
         adminNotice.hidden = false;
-        adminNotice.textContent = 'The private admin panel is not configured for this hosted site.';
+        adminNotice.textContent = 'The secure admin portal needs a hosted backend; GitHub Pages cannot run its login service.';
     }
 
     const closeMenu = () => {
