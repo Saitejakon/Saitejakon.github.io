@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#0f172a"/>
+  <circle cx="400" cy="230" r="120" fill="#6366f1" opacity=".35"/>
+  <path d="M290 260l110-150 110 150-110 85z" fill="#818cf8"/>
+  <text x="400" y="430" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="700">NOVA AI</text>
+</svg>

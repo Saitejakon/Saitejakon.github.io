@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#020617"/>
+  <rect x="150" y="70" width="500" height="360" rx="30" fill="#0ea5e9" opacity=".25"/>
+  <path d="M280 350c20-130 220-130 240 0" fill="none" stroke="#38bdf8" stroke-width="28" stroke-linecap="round"/>
+  <text x="400" y="430" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="700">Virtual Try-On</text>
+</svg>

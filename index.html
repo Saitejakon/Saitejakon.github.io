@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <meta name="description" content="Personal portfolio: projects, skills, education and contact details.">
+    <meta name="theme-color" content="#080809">
+
+    <!-- Apply the saved theme before first paint to avoid a flash -->
+    <script>
+        (function () {
+            try {
+                var t = JSON.parse(localStorage.getItem('portfolio_theme'));
+                if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css?v=red-black-light">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/main.css?v=nav-responsive">
+    <link rel="stylesheet" href="css/fixes.css?v=hero-gap-reduced">
+</head>
+<body>
+
+    <!-- ===== Navigation ===== -->
+    <header class="navbar" role="banner">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" aria-label="Back to top">
+                <span class="logo-text" data-site-name>Portfolio</span>
+            </a>
+
+            <nav class="nav-menu" id="mobileMenu" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                    <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                    <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                    <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+                    <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">
+                        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+            </nav>
+
+            <button type="button" class="mobile-menu-toggle" id="navbarToggle" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="mainContent">
+
+        <!-- ===== Hero ===== -->
+        <section id="home" class="hero-section" aria-labelledby="hero-title">
+            <div class="section-container">
+                <div class="hero-content">
+                    <div class="hero-badge"><span class="badge-text" id="heroBadgeText">Welcome to my portfolio</span></div>
+                    <h1 class="hero-title" id="hero-title">
+                        <span class="title-line">Hi, I'm …</span>
+                        <span class="title-line"></span>
+                    </h1>
+                    <p class="hero-subtitle" id="heroSubtitle"></p>
+                    <div class="hero-description" id="heroDescription"><p></p></div>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary btn-lg">View Projects</a>
+                        <a href="#contact" class="btn btn-secondary btn-lg">Get in Touch</a>
+                        <a href="assets/resume.pdf" class="btn btn-outline btn-lg" id="resumeBtn" download>Resume</a>
+                    </div>
+                    <div class="hero-social" id="heroSocial"></div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="profile-frame">
+                        <div class="profile-glow"></div>
+                        <img class="profile-image" id="profileImage" src="" alt="Profile photo" width="320" height="320">
+                        <div class="profile-ring"></div>
+                    </div>
+                    <div class="floating-elements" aria-hidden="true">
+                        <div class="float-item float-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                        <div class="float-item float-2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></div>
+                        <div class="float-item float-3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+                        <div class="float-item float-4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                    </div>
+                </div>
+            </div>
+            <a href="#about" class="scroll-indicator" aria-label="Scroll to About section"><span>Scroll</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section id="about" class="section about-section" aria-labelledby="about-title">
+            <div class="section-container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">About Me</span>
+                    <h2 class="section-title" id="about-title">Who I Am</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text" data-animate="fade-up">
+                        <div id="aboutText"></div>
+                        <div class="about-highlights" id="aboutHighlights"></div>
+                    </div>
+                    <aside class="about-sidebar">
+                        <div class="info-card" data-animate="fade-up">
+                            <h3 class="card-title">Education</h3>
+                            <div id="educationContent"></div>
+                        </div>
+                        <div class="info-card" data-animate="fade-up">
+                            <h3 class="card-title">Interests</h3>
+                            <div id="interestsContent"></div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Skills ===== -->
+        <section id="skills" class="section skills-section" aria-labelledby="skills-title">
+            <div class="section-container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Skills</span>
+                    <h2 class="section-title" id="skills-title">What I Work With</h2>
+                </div>
+                <div class="skills-container" id="skillsContainer"></div>
+            </div>
+        </section>
+
+        <!-- ===== Projects ===== -->
+        <section id="projects" class="section projects-section" aria-labelledby="projects-title">
+            <div class="section-container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Projects</span>
+                    <h2 class="section-title" id="projects-title">Things I'm Building</h2>
+                </div>
+                <div class="projects-filter" id="projectsFilter" role="group" aria-label="Filter projects"></div>
+                <div class="projects-grid" id="projectsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ===== Education ===== -->
+        <section id="education" class="section education-section" aria-labelledby="education-title">
+            <div class="section-container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Education</span>
+                    <h2 class="section-title" id="education-title">Academic Journey</h2>
+                </div>
+                <div class="education-timeline" id="educationTimeline"></div>
+            </div>
+        </section>
+
+        <!-- ===== Dynamic (CMS) sections, only filled when the backend is enabled ===== -->
+        <div class="dynamic-sections-container" id="dynamic-sections"></div>
+
+        <!-- ===== Contact ===== -->
+        <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+            <div class="section-container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Contact</span>
+                    <h2 class="section-title" id="contact-title">Let's Connect</h2>
+                    <p class="section-subtitle">Have a project in mind or just want to say hi? Send a message.</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info" data-animate="fade-right">
+                        <div id="contactInfo"></div>
+                        <div class="contact-social">
+                            <h3 class="contact-social-title">Find me online</h3>
+                            <div class="contact-social-links" id="contactSocial"></div>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrapper" data-animate="fade-left">
+                        <form class="contact-form" id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label class="form-label" for="name">Name</label>
+                                <input class="form-input" type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email</label>
+                                <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="subject">Subject</label>
+                                <input class="form-input" type="text" id="subject" name="subject" placeholder="What's this about?" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="message">Message</label>
+                                <textarea class="form-textarea" id="message" name="message" placeholder="Your message…" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg btn-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo" data-site-name>Portfolio</span>
+                    <span class="footer-tagline">Building things that matter.</span>
+                </div>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a><a href="#contact">Contact</a>
+                </nav>
+                <div class="footer-social" id="footerSocial"></div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; <span id="year">2026</span> <span data-site-name>Portfolio</span>. All rights reserved.</p>
+                <p class="built-with">Built with HTML, CSS &amp; JavaScript</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+    <!-- main.js is an ES module (config → api → utils → renderer); components.js starts after it renders -->
+    <script type="module" src="js/main.js?v=portrait-cutout"></script>
+    <script src="js/components.js?v=font-shadow" defer></script>
+</body>
+</html>
