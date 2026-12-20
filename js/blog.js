@@ -1,4 +1,4 @@
-import PortfolioConfig from './config.js';
+import PortfolioConfig from './config.js?v=portfolio-v2-github-access';
 import portfolioAPI from './api.js';
 
 const feed = document.getElementById('blogFeed');
