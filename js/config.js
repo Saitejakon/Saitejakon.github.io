@@ -5,6 +5,7 @@
 
 const useLocalApi = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const configuredApiBase = window.PORTFOLIO_API_BASE_URL;
+const useGitHubAdmin = !window.PORTFOLIO_ADMIN_URL && !useLocalApi && !configuredApiBase;
 const apiBaseUrl = (configuredApiBase || (useLocalApi
     ? `${window.location.protocol}//${window.location.hostname}:8000/api/v1`
     : 'http://127.0.0.1:8000/api/v1')).replace(/\/+$/, '');
@@ -12,10 +13,14 @@ const adminPanelUrl = window.PORTFOLIO_ADMIN_URL || (useLocalApi
     ? `${window.location.protocol}//${window.location.hostname}:8000/admin/`
     : configuredApiBase
         ? `${new URL(configuredApiBase, window.location.href).origin}/admin/`
-        : '');
+        : 'https://github.com/Saitejakon/portfolio-project');
 
 const PortfolioConfig = {
     adminPanelUrl,
+    adminPanelLabel: useGitHubAdmin ? 'Manage via GitHub' : 'Admin Panel',
+    adminPanelNotice: useGitHubAdmin
+        ? 'Sign in to GitHub with access to the private source repository. The CMS dashboard needs a hosted backend.'
+        : '',
     // API Configuration
     api: {
         enabled: useLocalApi || Boolean(configuredApiBase),

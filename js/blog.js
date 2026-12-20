@@ -228,10 +228,15 @@ async function loadPosts() {
 function initializeAccountMenu() {
     if (!accountToggle || !accountDropdown || !adminLink) return;
     const panelUrl = PortfolioConfig.adminPanelUrl;
+    adminLink.textContent = PortfolioConfig.adminPanelLabel;
     if (panelUrl) {
         adminLink.href = panelUrl;
         adminLink.target = '_blank';
         adminLink.rel = 'noopener noreferrer';
+        if (PortfolioConfig.adminPanelNotice) {
+            adminNotice.hidden = false;
+            adminNotice.textContent = PortfolioConfig.adminPanelNotice;
+        }
     } else {
         adminLink.setAttribute('aria-disabled', 'true');
         adminNotice.hidden = false;
