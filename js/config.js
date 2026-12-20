@@ -4,14 +4,22 @@
  */
 
 const useLocalApi = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const configuredApiBase = window.PORTFOLIO_API_BASE_URL;
+const apiBaseUrl = (configuredApiBase || (useLocalApi
+    ? `${window.location.protocol}//${window.location.hostname}:8000/api/v1`
+    : 'http://127.0.0.1:8000/api/v1')).replace(/\/+$/, '');
+const adminPanelUrl = window.PORTFOLIO_ADMIN_URL || (useLocalApi
+    ? `${window.location.protocol}//${window.location.hostname}:8000/admin/`
+    : configuredApiBase
+        ? `${new URL(configuredApiBase, window.location.href).origin}/admin/`
+        : '');
 
 const PortfolioConfig = {
+    adminPanelUrl,
     // API Configuration
     api: {
-        // Local previews use the local API; hosted pages use static defaults.
-        enabled: useLocalApi,
-        baseUrl: 'http://127.0.0.1:8000/api/v1',
-        // Production example: 'https://your-backend-api.onrender.com/api/v1'
+        enabled: useLocalApi || Boolean(configuredApiBase),
+        baseUrl: apiBaseUrl,
         timeout: 10000,
         endpoints: {
             profile: '/portfolio/profile',
@@ -23,7 +31,8 @@ const PortfolioConfig = {
             socialLinks: '/portfolio/social-links',
             sections: '/portfolio/sections',
             appearance: '/portfolio/appearance',
-            resume: '/portfolio/resume'
+            resume: '/portfolio/resume',
+            blog: '/blog'
         }
     },
 
